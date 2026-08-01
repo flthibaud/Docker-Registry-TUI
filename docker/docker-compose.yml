@@ -1,0 +1,18 @@
+services:
+  registry:
+    image: registry:2
+    container_name: dev-registry
+    ports:
+      - "5000:5000"
+    environment:
+      REGISTRY_HTTP_HEADERS_Access-Control-Allow-Origin: "['*']"
+      REGISTRY_STORAGE_DELETE_ENABLED: "false"
+      REGISTRY_AUTH: htpasswd
+      REGISTRY_AUTH_HTPASSWD_REALM: Registry Realm
+      REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
+    volumes:
+      - registry-data:/var/lib/registry
+      - ./auth:/auth
+
+volumes:
+  registry-data:
